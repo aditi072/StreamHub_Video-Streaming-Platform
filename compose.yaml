@@ -1,6 +1,3 @@
-# Local infrastructure for StreamHub development.
-# The Spring Boot app itself runs from IntelliJ / mvnw and connects to these on localhost.
-#
 #   docker compose up -d      start everything in the background
 #   docker compose ps         see what's running
 #   docker compose logs -f    follow logs

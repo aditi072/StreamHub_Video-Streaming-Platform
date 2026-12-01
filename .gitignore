@@ -1,3 +1,5 @@
+.env
+
 # Compiled class file
 *.class
 
@@ -35,3 +37,5 @@ target/
 data/
 HELP.md
 
+.postman
+postman
