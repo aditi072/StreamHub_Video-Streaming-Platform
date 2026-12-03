@@ -1,0 +1,71 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  overflow: hidden;
+}
+
+/* A tilted wall of gradient "posters", like a streaming catalogue behind the card */
+.poster-wall {
+  position: absolute;
+  inset: -20%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  transform: rotate(-12deg);
+  opacity: 0.9;
+}
+
+.poster {
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+}
+
+.p0 { background: linear-gradient(160deg, #3b1d6e, #a21caf); }
+.p1 { background: linear-gradient(160deg, #7c2d12, #f97316); }
+.p2 { background: linear-gradient(160deg, #0f3a5f, #0ea5e9); }
+.p3 { background: linear-gradient(160deg, #4a044e, #ec4899); }
+.p4 { background: linear-gradient(160deg, #14532d, #10b981); }
+.p5 { background: linear-gradient(160deg, #1e1b4b, #6366f1); }
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgb(11 11 15 / 0.82) 20%, rgb(11 11 15 / 0.55) 75%),
+    linear-gradient(to bottom, rgb(11 11 15 / 0.35), rgb(11 11 15 / 0.9));
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 32px 28px;
+  border-radius: var(--radius-lg);
+  background: rgb(21 21 28 / 0.88);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
+}
+
+h1 {
+  margin: 24px 0 6px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px 22px;
+  }
+}
+

@@ -1,0 +1,17 @@
+<div class="page">
+  <div class="poster-wall" aria-hidden="true">
+    @for (poster of posters; track poster) {
+      <div [class]="'poster p' + (poster % 6)"></div>
+    }
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <main class="card">
+    <app-logo [size]="44" />
+    <h1>{{ heading() }}</h1>
+    @if (subheading()) {
+      <p class="sub">{{ subheading() }}</p>
+    }
+    <ng-content />
+  </main>
+</div>

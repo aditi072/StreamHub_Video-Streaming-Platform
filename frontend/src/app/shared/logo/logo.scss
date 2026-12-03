@@ -1,0 +1,26 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--logo-size) * 0.3);
+}
+
+.icon {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 14px rgb(236 72 153 / 0.35));
+}
+
+.wordmark {
+  font-size: calc(var(--logo-size) * 0.58);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.accent {
+  background: var(--brand-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

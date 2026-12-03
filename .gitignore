@@ -39,3 +39,5 @@ HELP.md
 
 .postman
 postman
+# Application log files (rolled logs are .gz)
+logs/

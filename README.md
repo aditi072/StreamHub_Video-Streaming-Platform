@@ -17,9 +17,11 @@ A **modular monolith**: one Spring Boot application, split into feature packages
 | `streaming`  | Playback URLs                                    |
 | `engagement` | Likes, comments, views                           |
 
+Repository layout: the Spring Boot backend is at the root (`src/`, `pom.xml`); the Angular UI is in `frontend/`.
+
 ## Tech stack
 
-Java 21, Spring Boot 4.2, Spring Security + JWT, Spring Data JPA with MySQL 8 (H2 only for automated tests), Kafka, Redis, AWS S3, springdoc (Swagger UI).
+Java 21, Spring Boot 4.2, Spring Security + JWT, Spring Data JPA with MySQL 8 (H2 only for automated tests), Kafka, Redis, AWS S3, springdoc (Swagger UI). Frontend: Angular 22, TypeScript, SCSS.
 
 ## Running locally
 
@@ -32,6 +34,14 @@ Java 21, Spring Boot 4.2, Spring Security + JWT, Spring Data JPA with MySQL 8 (H
    ```powershell
    .\mvnw.cmd spring-boot:run
    ```
+
+3. Run the frontend (needs Node.js 24 LTS) in a second terminal, then open http://localhost:4200:
+   ```powershell
+   cd frontend
+   npm install    # first time only
+   npm start
+   ```
+   See `frontend/README.md` for details.
 
 Override any connection setting with `DB_URL`, `DB_USERNAME` and `DB_PASSWORD`. In production use `SPRING_PROFILES_ACTIVE=prod`, which also requires `JWT_SECRET`.
 
