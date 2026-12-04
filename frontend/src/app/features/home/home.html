@@ -1,0 +1,46 @@
+<header class="topbar">
+  <app-logo [size]="34" />
+
+  <div class="search" role="search">
+    <input type="search" placeholder="Search videos (coming soon)" disabled aria-label="Search videos" />
+  </div>
+
+  <div class="account">
+    @if (auth.currentUser(); as user) {
+      <span class="avatar" [title]="user.email">{{ user.username.charAt(0).toUpperCase() }}</span>
+    }
+    <button class="btn btn-ghost" type="button" (click)="logout()">Sign out</button>
+  </div>
+</header>
+
+<main class="content">
+  <section class="hero">
+    @if (auth.currentUser(); as user) {
+      <p class="eyebrow">You're signed in</p>
+      <h1>Welcome, {{ user.username }}</h1>
+      <p class="details">
+        {{ user.email }} · <span class="role">{{ user.role }}</span> · loaded from
+        <code>GET /api/v1/users/me</code> with your JWT
+      </p>
+    } @else if (error()) {
+      <div class="alert error" role="alert">{{ error() }}</div>
+    } @else {
+      <h1>Loading your profile…</h1>
+    }
+  </section>
+
+  @for (row of rows; track row) {
+    <section class="row">
+      <h2>{{ row }}</h2>
+      <div class="tiles">
+        @for (tile of placeholders; track tile) {
+          <div class="tile">
+            <div class="thumb"></div>
+            <div class="line"></div>
+            <div class="line short"></div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</main>

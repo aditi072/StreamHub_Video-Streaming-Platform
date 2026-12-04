@@ -1,0 +1,175 @@
+/* Global styles: design tokens (colours, radii) and the base look of forms and buttons.
+   Component-specific styles live next to each component. */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0b0f;
+  --surface: #15151c;
+  --surface-2: #1e1e27;
+  --border: #2a2a35;
+  --text: #f4f4f6;
+  --text-muted: #9a9aa8;
+  --danger: #ff5c7a;
+  --success: #34d399;
+
+  --brand-1: #8b5cf6;
+  --brand-2: #ec4899;
+  --brand-3: #f97316;
+  --brand-gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+  --brand-gradient-text: linear-gradient(90deg, var(--brand-2), var(--brand-3));
+
+  --radius: 12px;
+  --radius-lg: 20px;
+  --font: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brand-2);
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &::placeholder {
+      color: #5d5d6b;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--brand-2);
+      box-shadow: 0 0 0 3px rgb(236 72 153 / 0.2);
+    }
+
+    &.invalid {
+      border-color: var(--danger);
+    }
+  }
+
+  .hint {
+    font-size: 0.8rem;
+    color: var(--danger);
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s, opacity 0.15s;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--brand-gradient);
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(236 72 153 / 0.3);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+}
+
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+
+  &:hover {
+    background: var(--border);
+  }
+}
+
+/* "New here? Create an account" line under the auth forms */
+.switch {
+  margin: 22px 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Messages ---------- */
+
+.alert {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+
+  &.error {
+    background: rgb(255 92 122 / 0.12);
+    border: 1px solid rgb(255 92 122 / 0.35);
+    color: #ffb3c1;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
