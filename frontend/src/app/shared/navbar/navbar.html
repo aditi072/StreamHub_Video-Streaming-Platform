@@ -1,0 +1,22 @@
+<header class="topbar">
+  <a routerLink="/" class="brand" aria-label="StreamHub home"><app-logo [size]="34" /></a>
+
+  <nav class="links" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin/users" routerLinkActive="active">Admin</a>
+    }
+  </nav>
+
+  <div class="search" role="search">
+    <input type="search" placeholder="Search videos (coming soon)" disabled aria-label="Search videos" />
+  </div>
+
+  <div class="account">
+    @if (auth.currentUser(); as user) {
+      <a routerLink="/profile" class="avatar" [title]="user.email">{{ user.username.charAt(0).toUpperCase() }}</a>
+    }
+    <button class="btn btn-ghost" type="button" (click)="logout()">Sign out</button>
+  </div>
+</header>

@@ -40,14 +40,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);   // cut off "Bearer "
 
         try {
-            // 2. Signature and expiry OK?
+            // 2. Signature and expiry OK?netstat -ano | findstr :8080
             if (jwtService.isTokenValid(token)) {
 
                 // 3. Who is it? Load them from the DB
                 String email = jwtService.extractEmail(token);
                 User user = userRepository.findByEmail(email).orElseThrow();
 
-                // 4. Their role, in the form Spring expects: "ROLE_USER"
+                // 3b. Disabled by an admin? Then the token no longer counts, even if it hasn't expired.
+                if (!user.isEnabled()) {
+                    filterChain.doFilter(request, response);   // continue as anonymous -> 401
+                    return;
+                }
+
+                // 4. Their CURRENT role from the DB (not from the token), in the form Spring expects: "ROLE_USER".
+                //    So when an admin changes someone's role, it applies on their next request.
                 var authorities = List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
 
                 // 5. Mark this request as logged in as that user

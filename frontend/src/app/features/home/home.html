@@ -1,17 +1,4 @@
-<header class="topbar">
-  <app-logo [size]="34" />
-
-  <div class="search" role="search">
-    <input type="search" placeholder="Search videos (coming soon)" disabled aria-label="Search videos" />
-  </div>
-
-  <div class="account">
-    @if (auth.currentUser(); as user) {
-      <span class="avatar" [title]="user.email">{{ user.username.charAt(0).toUpperCase() }}</span>
-    }
-    <button class="btn btn-ghost" type="button" (click)="logout()">Sign out</button>
-  </div>
-</header>
+<app-navbar />
 
 <main class="content">
   <section class="hero">
