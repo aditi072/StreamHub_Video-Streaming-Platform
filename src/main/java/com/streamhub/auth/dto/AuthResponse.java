@@ -12,4 +12,8 @@ public class AuthResponse {
     private String tokenType = "Bearer";
 
     private long expiresInSeconds;
+
+    private String refreshToken;
+
+    private long refreshExpiresInSeconds;
 }

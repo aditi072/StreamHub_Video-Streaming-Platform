@@ -34,6 +34,10 @@ public class User {
     @Column(nullable = false)
     private Role role = Role.USER;
 
+    /** false = disabled by an admin: cannot log in, refresh, or use an existing token. */
+    @Column(nullable = false)
+    private boolean enabled = true;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 

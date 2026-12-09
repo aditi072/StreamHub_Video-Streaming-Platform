@@ -2,6 +2,7 @@ package com.streamhub.auth.controller;
 
 import com.streamhub.auth.dto.AuthResponse;
 import com.streamhub.auth.dto.LoginRequest;
+import com.streamhub.auth.dto.RefreshTokenRequest;
 import com.streamhub.auth.service.AuthService;
 import com.streamhub.auth.dto.RegisterRequest;
 import com.streamhub.user.dto.UserResponse;
@@ -32,5 +33,17 @@ public class AuthController {
         AuthResponse response = authService.login(request);
 
         return ResponseEntity.ok(response);
+    }
+
+    /** Access token expired? Send the refresh token here to get a fresh pair. */
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
+        return ResponseEntity.ok(authService.refresh(request.refreshToken()));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@Valid @RequestBody RefreshTokenRequest request) {
+        authService.logout(request.refreshToken());
+        return ResponseEntity.noContent().build();
     }
 }

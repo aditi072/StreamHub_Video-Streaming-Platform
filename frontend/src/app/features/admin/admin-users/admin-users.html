@@ -1,0 +1,97 @@
+<app-navbar />
+
+<main class="page">
+  <div class="head">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>Users</h1>
+    </div>
+    <input class="search" type="search" placeholder="Search by username or email"
+           aria-label="Search users" (input)="onSearch($any($event.target).value)" />
+  </div>
+
+  @if (error()) {
+    <div class="alert error" role="alert">{{ error() }}</div>
+  }
+
+  <div class="table-wrap" [class.dim]="loading()">
+    <table>
+      <thead>
+        <tr>
+          <th [attr.aria-sort]="ariaSort('username')"><button type="button" (click)="sortBy('username')">User {{ sortField() === 'username' ? (sortDir() === 'asc' ? '▲' : '▼') : '' }}</button></th>
+          <th [attr.aria-sort]="ariaSort('email')"><button type="button" (click)="sortBy('email')">Email {{ sortField() === 'email' ? (sortDir() === 'asc' ? '▲' : '▼') : '' }}</button></th>
+          <th [attr.aria-sort]="ariaSort('role')"><button type="button" (click)="sortBy('role')">Role {{ sortField() === 'role' ? (sortDir() === 'asc' ? '▲' : '▼') : '' }}</button></th>
+          <th [attr.aria-sort]="ariaSort('enabled')"><button type="button" (click)="sortBy('enabled')">Status {{ sortField() === 'enabled' ? (sortDir() === 'asc' ? '▲' : '▼') : '' }}</button></th>
+          <th [attr.aria-sort]="ariaSort('createdAt')"><button type="button" (click)="sortBy('createdAt')">Joined {{ sortField() === 'createdAt' ? (sortDir() === 'asc' ? '▲' : '▼') : '' }}</button></th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of result()?.content ?? []; track user.id) {
+          <tr [class.disabled-row]="!user.enabled">
+            <td>
+              <div class="who">
+                <span class="avatar">{{ user.username.charAt(0).toUpperCase() }}</span>
+                <div>
+                  <div class="name">{{ user.username }} @if (isSelf(user)) { <span class="you">you</span> }</div>
+                  @if (user.fullName) {
+                    <div class="sub">{{ user.fullName }}</div>
+                  }
+                </div>
+              </div>
+            </td>
+            <td class="email">{{ user.email }}</td>
+            <td>
+              <select [value]="user.role" [disabled]="isSelf(user) || busyId() === user.id"
+                      [attr.aria-label]="'Role of ' + user.username"
+                      (change)="changeRole(user, $any($event.target).value)">
+                @for (role of roles; track role) {
+                  <option [value]="role" [selected]="role === user.role">{{ role }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              <span class="badge" [class.status-active]="user.enabled" [class.status-disabled]="!user.enabled">
+                {{ user.enabled ? 'Active' : 'Disabled' }}
+              </span>
+            </td>
+            <td class="nowrap">{{ user.createdAt | date: 'mediumDate' }}</td>
+            <td class="right">
+              <button class="btn btn-small" type="button"
+                      [class.danger]="user.enabled"
+                      [disabled]="isSelf(user) || busyId() === user.id"
+                      (click)="toggleStatus(user)">
+                {{ user.enabled ? 'Disable' : 'Enable' }}
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">{{ loading() ? 'Loading users…' : 'No users match your search.' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (result(); as r) {
+    <div class="pager">
+      <span class="muted">{{ rangeLabel() }}</span>
+
+      <label class="muted">
+        Rows
+        <select [value]="size()" (change)="changeSize($any($event.target).value)">
+          @for (s of pageSizes; track s) {
+            <option [value]="s" [selected]="s === size()">{{ s }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="pages">
+        <button class="btn btn-small" type="button" [disabled]="r.first || loading()" (click)="goTo(r.page - 1)">Previous</button>
+        <span class="muted">Page {{ r.totalPages === 0 ? 0 : r.page + 1 }} of {{ r.totalPages }}</span>
+        <button class="btn btn-small" type="button" [disabled]="r.last || loading()" (click)="goTo(r.page + 1)">Next</button>
+      </div>
+    </div>
+  }
+</main>

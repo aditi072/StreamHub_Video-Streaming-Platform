@@ -1,0 +1,72 @@
+<app-navbar />
+
+<main class="page">
+  <h1>Your profile</h1>
+
+  @if (loading()) {
+    <p class="muted">Loading your profile…</p>
+  } @else if (auth.currentUser(); as user) {
+    <div class="layout">
+      <!-- Left: who you are (read only) -->
+      <section class="card summary">
+        <span class="avatar-lg">{{ user.username.charAt(0).toUpperCase() }}</span>
+        <h2>{{ user.fullName || user.username }}</h2>
+        <p class="muted">&#64;{{ user.username }}</p>
+
+        <dl>
+          <dt>Email</dt>
+          <dd>{{ user.email }}</dd>
+          <dt>Role</dt>
+          <dd><span class="badge" [class]="'role-' + user.role.toLowerCase()">{{ user.role }}</span></dd>
+          <dt>Member since</dt>
+          <dd>{{ user.createdAt | date: 'mediumDate' }}</dd>
+        </dl>
+      </section>
+
+      <!-- Right: what you can change -->
+      <section class="card">
+        <h2>Edit details</h2>
+
+        @if (error()) {
+          <div class="alert error" role="alert">{{ error() }}</div>
+        }
+        @if (saved()) {
+          <div class="alert success" role="status">Profile saved.</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" formControlName="username" autocomplete="username"
+                   [class.invalid]="hasError('username', 'required') || hasError('username', 'minlength') || hasError('username', 'maxlength')" />
+            @if (hasError('username', 'required')) {
+              <span class="hint">Username is required</span>
+            } @else if (hasError('username', 'minlength') || hasError('username', 'maxlength')) {
+              <span class="hint">Use 3 to 50 characters</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="fullName">Full name <span class="optional">(optional)</span></label>
+            <input id="fullName" formControlName="fullName" autocomplete="name" placeholder="e.g. Jane Doe"
+                   [class.invalid]="hasError('fullName', 'maxlength')" />
+            @if (hasError('fullName', 'maxlength')) {
+              <span class="hint">At most 100 characters</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" [value]="user.email" disabled />
+          </div>
+
+          <button class="btn btn-primary" type="submit" [disabled]="saving() || form.pristine">
+            {{ saving() ? 'Saving…' : 'Save changes' }}
+          </button>
+        </form>
+      </section>
+    </div>
+  } @else if (error()) {
+    <div class="alert error" role="alert">{{ error() }}</div>
+  }
+</main>
