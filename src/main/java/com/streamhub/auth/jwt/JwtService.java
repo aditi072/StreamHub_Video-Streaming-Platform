@@ -21,7 +21,7 @@ public class JwtService {
     private final long expirationMinutes;
 
     public JwtService(@Value("${streamhub.jwt.secret}") String secret,
-                      @Value("${streamhub.jwt.expiration-minutes:60}") long expirationMinutes) {
+                      @Value("${streamhub.jwt.expiration-minutes:15}") long expirationMinutes) {
         // HS256 needs a key of at least 256 bits (32 bytes). Fail at startup, not at first login.
         if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException("streamhub.jwt.secret must be at least 32 characters long");
@@ -30,7 +30,7 @@ public class JwtService {
         this.expirationMinutes = expirationMinutes;
     }
 
-    /** Builds a signed token for a user who has just logged in. */
+    /** Builds a signed access token. The role claim is informational: the server re-reads the role from the DB. */
     public String generateToken(User user) {
         Instant now = Instant.now();
 

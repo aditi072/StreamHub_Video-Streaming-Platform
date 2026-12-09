@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { AuthService, errorMessage } from '../../core/auth/auth.service';
-import { Logo } from '../../shared/logo/logo';
+import { Navbar } from '../../shared/navbar/navbar';
 
 /**
  * Landing page after login. For now it proves the backend round trip:
@@ -9,7 +9,7 @@ import { Logo } from '../../shared/logo/logo';
  */
 @Component({
   selector: 'app-home',
-  imports: [Logo],
+  imports: [Navbar],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -24,9 +24,5 @@ export class Home implements OnInit {
     this.auth.loadCurrentUser().subscribe({
       error: (err) => this.error.set(errorMessage(err)),
     });
-  }
-
-  protected logout(): void {
-    this.auth.logout();
   }
 }

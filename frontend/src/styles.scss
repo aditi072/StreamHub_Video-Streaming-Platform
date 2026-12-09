@@ -173,3 +173,52 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.alert.success {
+  background: rgb(52 211 153 / 0.12);
+  border: 1px solid rgb(52 211 153 / 0.35);
+  color: #a7f3d0;
+}
+
+/* ---------- Badges (role / status), used on Profile and Admin pages ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+
+  &.role-admin {
+    color: #fdba74;
+    border-color: rgb(249 115 22 / 0.45);
+    background: rgb(249 115 22 / 0.12);
+  }
+
+  &.role-creator {
+    color: #f9a8d4;
+    border-color: rgb(236 72 153 / 0.45);
+    background: rgb(236 72 153 / 0.12);
+  }
+
+  &.role-user {
+    color: #c4b5fd;
+    border-color: rgb(139 92 246 / 0.45);
+    background: rgb(139 92 246 / 0.12);
+  }
+
+  &.status-active {
+    color: var(--success);
+    border-color: rgb(52 211 153 / 0.4);
+    background: rgb(52 211 153 / 0.1);
+  }
+
+  &.status-disabled {
+    color: var(--danger);
+    border-color: rgb(255 92 122 / 0.4);
+    background: rgb(255 92 122 / 0.1);
+  }
+}
